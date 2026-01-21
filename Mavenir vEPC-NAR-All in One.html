@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mavenir vEPC-NAR-All in One</title>
+<style>
+:root{
+ --navy1:#1a2432;--navy2:#1c2839;--navy3:#263748;--navy4:#2b3e51;
+ --outline:#3a4c62;--text:#eaf2ff;--row-alt:rgba(255,255,255,.04);
+ --chip-bg:rgba(147,197,253,.22);--chip-border:rgba(147,197,253,.55);--chip-hover:rgba(59,130,246,.3);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+ font-family:Segoe UI,system-ui,Arial;color:var(--text);
+ background:linear-gradient(rgba(15,23,42,.45),rgba(15,23,42,.45)),url('image.png') center/cover fixed no-repeat;
+}
+/* Sticky title */
+#titlebar{position:sticky;top:0;z-index:11;background:linear-gradient(180deg,var(--navy1),var(--navy2));border-bottom:1px solid var(--outline)}
+#titlebar h1{margin:0;padding:14px 0;text-align:center;font-weight:800}
+.container{max-width:1200px;margin:auto;padding:0 20px 40px}
+/* Search bar */
+.toolbar{position:sticky;top:56px;z-index:10;display:flex;gap:10px;align-items:center;padding:14px 16px;background:linear-gradient(180deg,var(--navy1),var(--navy2));border:1px solid var(--outline);border-radius:12px;margin-bottom:6px}
+.search{flex:1;background:#182232;border:1px solid var(--outline);padding:10px 14px;border-radius:10px}
+.search input{width:100%;background:transparent;border:0;outline:0;color:#eaf2ff}
+.search input::placeholder{color:#9fb3cc}
+button{background:#223146;border:1px solid var(--outline);color:#eaf2ff;padding:8px 14px;border-radius:10px;cursor:pointer}
+/* Table */
+table{width:100%;border-collapse:collapse}
+thead th{position:sticky;top:122px;z-index:9;background:linear-gradient(180deg,var(--navy3),var(--navy4));padding:12px 14px;border-bottom:1px solid var(--outline);font-weight:800;text-align:left}
+th,td{padding:12px 14px;border-bottom:1px solid var(--outline);vertical-align:top}
+tbody tr:nth-child(even){background:var(--row-alt)}
+/* Chips */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--chip-bg);border:1px solid var(--chip-border);padding:8px 12px;border-radius:999px;color:var(--text);text-decoration:none;cursor:pointer}
+.chip:hover{background:var(--chip-hover)}
+.dot{width:7px;height:7px;border-radius:50%;background:#60a5fa}
+/* Customer + submenu */
+.customer-text{cursor:pointer;font-weight:700;color:#bcd2ea}
+.caret{cursor:pointer;color:#bcd2ea}
+#overlay{position:fixed;inset:0;display:none;z-index:1000}
+#overlay.show{display:block}
+#menu{position:fixed;left:-9999px;top:-9999px;background:#223146;border:1px solid var(--outline);border-radius:10px;padding:8px;min-width:220px;display:none;z-index:1100}
+#menu.show{display:block}
+#menu a{display:block;padding:8px 10px;color:#eaf2ff;text-decoration:none;border-radius:6px}
+#menu a:hover{background:rgba(147,197,253,.25)}
+#menu .section{padding:6px 10px 2px;font-size:.88rem;color:#9fb3cc}
+#menu .divider{height:1px;background:var(--outline);margin:6px 8px}
+</style>
+</head>
+<body>
+<div id="titlebar"><h1>Mavenir vEPC-NAR-All in One</h1></div>
+<div class="container">
+  <div class="toolbar">
+    <div class="search"><input id="search" placeholder="Search customers or trackers…"></div>
+    <button id="reset">Reset</button>
+  </div>
+  <table id="tbl">
+    <thead>
+      <tr><th>Customer</th><th>NAR Tracker</th><th>vEPC Tracker</th><th>Useful Links</th></tr>
+    </thead>
+    <tbody>
+<tr>
+  <td class="customer"><span class="customer-text">TextNow</span><span class="caret"> ▾</span></td>
+  <td><div class="chips"><a class="chip" href="https://mavenir365.sharepoint.com/:x:/s/vEPCSUPPORT/IQCBN8ykR1u-TqOLnlMwYUdQAbFY85LasR2YsEhQuMbo_bU?e=raKIRI" target="_blank" rel="noopener"><span class="dot"></span><span>HC Template</span></a></div></td>
+  <td><div class="chips"><a class="chip" href="https://mavenir365.sharepoint.com/sites/vEPCSUPPORT/Shared%20Documents/Forms/AllItems.aspx" target="_blank" rel="noopener"><span class="dot"></span><span>vEPC SUPPORT All Docs</span></a></div></td>
+  <td><div class="chips"><a class="chip" href="http://msrm.in.intinfra.com/merge_xml/index.php" target="_blank" rel="noopener"><span class="dot"></span><span>XML Merger</span></a></div></td>
+</tr>
+<tr>
+  <td class="customer"><span class="customer-text">TSI</span><span class="caret"> ▾</span></td>
+  <td><div class="chips"><a class="chip" href="https://mavenir365.sharepoint.com/:x:/s/vEPCSUPPORT/IQCzT_0kR8UTSp0eMtc6UxWvAf8hX-B7UDylOgZX0Jao7hU?e=oWS00o" target="_blank" rel="noopener"><span class="dot"></span><span>Jira Tracker</span></a></div></td>
+  <td><div class="chips"><a class="chip" href="https://at.mavenir.com/wiki/spaces/support/pages/205489796/EPC+-+Evolved+Packet+Core" target="_blank" rel="noopener"><span class="dot"></span><span>EPC-Wiki</span></a></div></td>
+  <td><div class="chips"><a class="chip" href="http://msrm.in.intinfra.com/xml_comparison/" target="_blank" rel="noopener"><span class="dot"></span><span>XML Comparison</span></a></div></td>
+</tr>
+<tr>
+  <td class="customer"><span class="customer-text">E-Networks</span><span class="caret"> ▾</span></td>
+  <td><div class="chips"><a class="chip" href="https://mavenir365.sharepoint.com/:x:/s/vEPCSUPPORT/IQB_INLXs1H5QqaCOrkgkcO7AW2rt-SN8N5_Grug5A8GCtQ?e=2q6gqy" target="_blank" rel="noopener"><span class="dot"></span><span>Activity Tracker</span></a></div></td>
+  <td><div class="chips"><a class="chip" href="https://mavenir365.sharepoint.com/:x:/s/vEPCSUPPORT/IQCBr6TYzkiqT7n4pkCPTQ1RAVy2KdoyLndagj5IATZRtck?e=8hP9r2" target="_blank" rel="noopener"><span class="dot"></span><span>All Account Login Status</span></a></div></td>
+  <td><div class="chips"><a class="chip" href="https://mavenir365.sharepoint.com/:f:/s/CenterofDeployment/IgDsYorkPV-dSKsH7NZyXBK0AfuX9d8FP8Td07WQruJlRUY?e=eAxrNp" target="_blank" rel="noopener"><span class="dot"></span><span>Common-Mav-HC</span></a></div></td>
+</tr>
+<tr>
+  <td class="customer"><span class="customer-text">Xius</span><span class="caret"> ▾</span></td>
+  <td><div class="chips"><a class="chip" href="https://mavenir365.sharepoint.com/:x:/s/vEPCSUPPORT/IQALOd0VhahPSoHpqEYa1l46AYfZJkcg30illEcCLZEppMc?e=a4xVVW" target="_blank" rel="noopener"><span class="dot"></span><span>DM Tickets Tracker</span></a></div></td>
+  <td><div class="chips"><a class="chip" href="https://mavenir365.sharepoint.com/:x:/s/vEPCSUPPORT/IQBCl35Ci2pcSbqoKL7-QQ-HAc9V5Qzq6RhWm4uM6g8DbtA?e=3b8wSD" target="_blank" rel="noopener"><span class="dot"></span><span>H2S Automation Config</span></a></div></td>
+  <td><div class="chips"></div></td>
+</tr>
+<tr>
+  <td class="customer"><span class="customer-text">NMU</span><span class="caret"> ▾</span></td>
+  <td><div class="chips"><a class="chip" href="https://mavenir365.sharepoint.com/:x:/s/vEPCSUPPORT/IQAgT00dBLzbTrjHQZ-eNPKwAYpe9uGXFaByV4KESbtKHJA?e=suldq9" target="_blank" rel="noopener"><span class="dot"></span><span>Customer Database</span></a></div></td>
+  <td><div class="chips"><a class="chip" href="https://mavenir365.sharepoint.com/:f:/r/sites/mOneEng/PktCore/Product%20Documentation?csf=1&web=1&e=hVnBBX" target="_blank" rel="noopener"><span class="dot"></span><span>Product Documentation</span></a></div></td>
+  <td><div class="chips"></div></td>
+</tr>
+<tr>
+  <td class="customer"><span class="customer-text">AVCI</span><span class="caret"> ▾</span></td>
+  <td><div class="chips"><a class="chip" href="https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgBUiLJjqCDfQIbsFOCrGdAnAU4enTlgpDSp0ZZpKIYzdpU?e=MKqyfP" target="_blank" rel="noopener"><span class="dot"></span><span>Customer Config Files</span></a></div></td>
+  <td><div class="chips"><a class="chip" href="https://mavenir365.sharepoint.com/:x:/r/sites/mOneEng/PktCore/CustEng/Bulletin_Compliance.xlsx?d=wb1eac39eb2ef45a8aa17c7d7fdf2c0dd&csf=1&web=1&e=Yhl0c0" target="_blank" rel="noopener"><span class="dot"></span><span>Bulletin_Compliance</span></a></div></td>
+  <td><div class="chips"></div></td>
+</tr>
+<tr>
+  <td class="customer"><span class="customer-text">PTCI</span><span class="caret"> ▾</span></td>
+  <td><div class="chips"><a class="chip" href="https://at.mavenir.com/wiki/spaces/PCD/pages/273822800/Customer+Labels" target="_blank" rel="noopener"><span class="dot"></span><span>Customer Labels</span></a></div></td>
+  <td><div class="chips"></div></td>
+  <td><div class="chips"></div></td>
+</tr>
+<tr>
+  <td class="customer"><span class="customer-text">Cable Labs</span><span class="caret"> ▾</span></td>
+  <td><div class="chips"></div></td>
+  <td><div class="chips"></div></td>
+  <td><div class="chips"></div></td>
+</tr>
+<tr>
+  <td class="customer"><span class="customer-text">Triangle</span><span class="caret"> ▾</span></td>
+  <td><div class="chips"></div></td>
+  <td><div class="chips"></div></td>
+  <td><div class="chips"></div></td>
+</tr>
+<tr>
+  <td class="customer"><span class="customer-text">COX</span><span class="caret"> ▾</span></td>
+  <td><div class="chips"></div></td>
+  <td><div class="chips"></div></td>
+  <td><div class="chips"></div></td>
+</tr>
+<tr>
+  <td class="customer"><span class="customer-text">Oxio</span><span class="caret"> ▾</span></td>
+  <td><div class="chips"></div></td>
+  <td><div class="chips"></div></td>
+  <td><div class="chips"></div></td>
+</tr>
+<tr>
+  <td class="customer"><span class="customer-text">Private Tech</span><span class="caret"> ▾</span></td>
+  <td><div class="chips"></div></td>
+  <td><div class="chips"></div></td>
+  <td><div class="chips"></div></td>
+</tr>
+<tr>
+  <td class="customer"><span class="customer-text">RINA</span><span class="caret"> ▾</span></td>
+  <td><div class="chips"></div></td>
+  <td><div class="chips"></div></td>
+  <td><div class="chips"></div></td>
+</tr>
+<tr>
+  <td class="customer"><span class="customer-text">Intelsat</span><span class="caret"> ▾</span></td>
+  <td><div class="chips"></div></td>
+  <td><div class="chips"></div></td>
+  <td><div class="chips"></div></td>
+</tr>
+<tr>
+  <td class="customer"><span class="customer-text">INL</span><span class="caret"> ▾</span></td>
+  <td><div class="chips"></div></td>
+  <td><div class="chips"></div></td>
+  <td><div class="chips"></div></td>
+</tr>
+    </tbody>
+  </table>
+</div>
+<div id="overlay"></div>
+<div id="menu"></div>
+<script>
+// Search
+const q=document.getElementById('search');
+const reset=document.getElementById('reset');
+function getRows(){ return Array.from(document.querySelectorAll('#tbl tbody tr')); }
+function filter(){ const t=q.value.toLowerCase(); getRows().forEach(r=>{ const txt=r.innerText.toLowerCase(); r.style.display = txt.includes(t)?'':'none'; }); }
+q.addEventListener('input', filter);
+reset.addEventListener('click', ()=>{ q.value=''; filter(); q.focus(); });
+
+// ===== Submenu (with redirection links per customer) =====
+const overlay=document.getElementById('overlay');
+const menu=document.getElementById('menu');
+
+/**
+ * Configure submenu items (left side label -> right side URL) per customer.
+ * Edit ONLY the URLs below to point to your real destinations.
+ * Keys are case-sensitive and must match the text inside .customer-text.
+ */
+const SUBMENU_LINKS = {
+  "TextNow": {
+    "MOP": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgCyx4y6mT-vSqAVFmQFQrfQAZQxcXmgovCVIolR047nL90?e=ec57Zz",
+    "RCA": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgByUTVLpdELQJNz7y0KiRtEAfPe18c6jghxGKiV0xYyM6I?e=BcLD8X",
+    "CIQ": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgA2frLqZV5kSpUwuAPZEVRpAUPF1g873rC2Av-934XEjC0?e=qUFvFj",
+    "HLD": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgAXNYfFvMg0S6ItMbLMs_K6AeABjuc2qtmsCmIQynf6wn4?e=8B271M"
+  },
+  "TSI": {
+    "MOP": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgDFVGDyUqZDSKc6Okmr7tYAATfj9FCdu503hQSzF17u39k?e=cAn0cq",
+    "RCA": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgDoHxrdTb8BTIVQbfaXh6fHAS1L9DHD6Ti-wprjc_cjYPI?e=l04Aue",
+    "CIQ": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgB45oiL_kAiS7aDODuX2Nh_AZ3R-uryosKcaOeUqSP1KxU?e=FMrChr",
+    "HLD": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgDVFXAUS4NQT40BcroNfO5xAeTPzvYh90HosWsvz5-6w98?e=sSKn7O"
+  },
+  "E-Networks": {
+    "MOP": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgCL2HGCfUf8Qpy7FpQsWqpCAVc-2nLVD_wbsYUprRk73W0?e=Wa8YKu",
+    "RCA": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgCb16wJsibbSI9NVwmR1KFMAR5qRWO9pzBFwy5n4Fw62Ls?e=5FKMZA",
+    "CIQ": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgAYNyI5RtfwTKeNRJRy2iaSAZUiX1y9uN6bO0k1XrL-l7k?e=k4i0qZ",
+    "HLD": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgBa3yMf_lF6QIyfpqW_BEspAaNPi7SSE-BjLGr6NBBITlw?e=r5RrmJ"
+  },
+  "Xius": {
+    "MOP": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgC-SQs96-b7RqRDs4SrAtzHATWQBsFrqx-eJuHvBaH38jI?e=D6DzMG",
+    "RCA": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgDP-JPUfJOyT4RHIDYJHLwcAXKkJTI9GLqak24BA1XSoho?e=Al8G47",
+    "CIQ": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgBs3ALJ2_QYQaoLvasxFqbxAfntmdbt2cI_3njhn7fqhTI?e=TyDeyg",
+    "HLD": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgBs3ALJ2_QYQaoLvasxFqbxAfntmdbt2cI_3njhn7fqhTI?e=TyDeyg"
+  },
+  "NMU": {
+    "MOP": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgDPwA29TkpeRaDU7P_zt63pAfJjHpH974Xsv5uCGrAyAdE?e=7gR0gS",
+    "RCA": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgD76X7R2SRRQ7wGCOUugCyvARTGmEPeF-0SmhUMPpZLUzo?e=MvvvXB",
+    "CIQ": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgBu6FtpmLwvRIjPJktrlfDvAckG62mC9kH-L4oyy8ak95I?e=yJKF3a",
+    "HLD": ""
+  },
+  "AVCI": {
+    "MOP": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgDanz0EucjjTb6Pzva08N8rATXCAEFV3c41cAm4f9EGyig?e=RNEAkV",
+    "RCA": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgDwXlc1DBd0RoBR--id5hP6AeJOC8IA6yu0ukUeie975N4?e=nMHMTK",
+    "CIQ": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgAhXXLgPL0MSJ8Gmd0pRKKMAWhKrUhg8bvd9PQRnvvt3WU?e=f0NXAX",
+    "HLD": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgBPCIGJ6XqSQJzIutTYW5cpAZ95fpe1HojLHOICu8n_Rog?e=faN6aB"
+  },
+  "PTCI": {
+    "MOP": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgAjd05P_k4VRYiEVu5UlhBHAe2CE_Iy7Aliq4K_nX4irwI?e=MSdGEM",
+    "RCA": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgBGSdNH_9FBSYXziymfnnFbAfVhTlFCKqu-SnCoyOE_TMI?e=4SUoUJ",
+    "CIQ": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgCo-I9EqjV1SKS6GbbKYQDlASmhfOv9KbNw70FT5oxzeRQ?e=IYvE3E",
+    "HLD": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgDj4Bt3Pf17QIwcZ_o31ktQAaOH-9sJaNAUTWWJx6mGtPo?e=XsMuqp"
+  },
+  "Cable Labs": {
+    "MOP": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgCF6T2zVujdR4pj0dZV78E6AWrDmRrmla7ebizpBUqAUrI?e=yogRIm",
+    "RCA": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgCKn2Xt08KeSLqYvICpXDyrAWivmd0E9Z9Yex6NtH_jyEU?e=tcvxEG",
+    "CIQ": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgDgLpwhijqQRKzihqgCCiA6AQp9yN5LmPZd5Ys3HJqYCJE?e=qGoFnP",
+    "HLD": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgDq3C1R-DnEQqEXCAcPRit8AUJBWmA7_R1FrcIHy1Fa2ro?e=nKF93I"
+  },
+  "Triangle": {
+    "MOP": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgC8tH_y74uUQ72jb0hAqNk9AV6FCOWMy5dVRYej8GhGHGc?e=98Hjkd",
+    "RCA": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgAvmvDofOvwRoYD7gtJAdmlATeDLHPZgOpYYMsFyNFToUY?e=A7WxEz",
+    "CIQ": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgBmjJWqVYsrQKcUJmfl6uAcAYIkvbBGxUVZedVWMUULBlY?e=f9wccO",
+    "HLD": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgD1EhDsS6cMTbavgqJqeI-IARfcELdD3n8eyfQbi3ytmzc?e=ZJ0ryk"
+  },
+  "COX": {
+    "MOP": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgCJPqK47pbKRL1FP1RbAPvTAezpIkRWw0qP1EwzdmFZvWM?e=eoQQPv",
+    "RCA": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgBTuHXFPhLtTqLDL6CQ0ZCkAV_EAMFzeO11U654urqu5HY?e=rnHQUO",
+    "CIQ": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgB7llJgR-aeQb4LDENtTcjgAbn3uMauOq289Hjds44CpfQ?e=Yu8czK",
+    "HLD": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgB7llJgR-aeQb4LDENtTcjgAbn3uMauOq289Hjds44CpfQ?e=Yu8czK"
+  },
+  "Oxio": {
+    "MOP": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgAjcLLKmIz4TImyn6pkEYn6Afltu4JHOQUScUgFkimaRz0?e=tskMfp",
+    "RCA": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgDz6piCJqvdTJ3ajGN-yQYlAf85YyE35JRw0rKVMlULWPE?e=CH9zsQ",
+    "CIQ": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgBc_IpUqyQZQLKUnXPLcAaBAVHs0846U6o7xyIMQaie1mE?e=zxO71Y",
+    "HLD": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgAUipYjGhmPRr-sfYMcDNorAZeFyn-RgyVt7AB6qyfOMh0?e=MZ0Kp2"
+  },
+  "Private Tech": {
+    "MOP": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgB0sEFtwoPwQbpjMFBF1xiIAZnMDgjyD8FtMdTh4dSUwzA?e=qohDhU",
+    "RCA": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgDhNbyMYjwDRIMfdNIKWyNXAcsQeC-OCFJZr5TCRoDD7Qg?e=rt6IBX",
+    "CIQ": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgBs3XzhHuT2TKxPLZmdTN68AR7-KTv9j2UVQ6Jb4iqbPEc?e=0ukl9q",
+    "HLD": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgDCL5tmO1JbRZom7Lh6zNbyAZGNT-LoDnBdcfkiq-v3PrI?e=VumBub"
+  },
+  "RINA": {
+    "MOP": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgDJqQ6sAro4R6FhZhc_Orl7AYXFEdUJ6KbTd-cZcWErTps?e=POzkWv",
+    "RCA": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgDuDNGWknJRTqb3lOWpP1C-ATcVZ6JLXtsrXuLz3oN_VA0?e=g6Lkpq",
+    "CIQ": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgBN51wtxxFzTJ8RKmjgtMpVAWl7Jr0TnKLcj8RYsVLbEgk?e=KwK5wu",
+    "HLD": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgA2Bk5NANq0QLsBIm2d-3IaAfgnP3tYIIAAZzVYeeLCrgo?e=uILoFP"
+  },
+  "Intelsat": {
+    "MOP": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgD3femAhzRvQL7Bo8mYvJobAfXijsYlewytiyw8XkB3foc?e=Y8IiXu",
+    "RCA": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgAQ9b6BoRCfR5G5LEVluwGtAchvtT6YcYcFPatn7Ha73qs?e=Z5lQUw",
+    "CIQ": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgBhXfWmduJvSpK5O-XrSlHcAWky5Oxz5CKiRNJK-lqAOfY?e=M2kYj5",
+    "HLD": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgCdPu_Rk_9pSLok-V4Y1X5QAXCaZFR3x3KtLqVuh0BNzGc?e=e6fu7z"
+  },
+  "INL": {
+    "MOP": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgCWGKIqGIrjQrjMt6gRYK_cAQ_bAKt1KC8Dy_MhTpwRx_U?e=Evx51h",
+    "RCA": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgDBhAf6qKupTLs4bh5pLX86AcLi10Urq4ibFk9He6EJUus?e=bjX8X9",
+    "CIQ": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgCJGDDHyaOyS76VuCHsEnTIASpSpz5vYHlaYSgkR-V5bG0?e=UsxIGA",
+    "HLD": "https://mavenir365.sharepoint.com/:f:/s/vEPCSUPPORT/IgDcwF7xaeAUSI9SlUv_ZRepAQpvp0ecenr17Dm0VY7c898?e=YIs3Si"
+  }
+  // Add more customers above as needed.
+};
+
+function buildMenuHtml(customer){
+  const items = SUBMENU_LINKS[customer];
+  if(!items){
+    // Default fallback: disabled state
+    return "<div class=\"section\">No links configured for <b>"+customer+"</b></div><div class=\"divider\"></div>"
+      + ["MOP","RCA","CIQ","HLD"].map(p=>`<a href="#" role="menuitem" aria-disabled="true" onclick="return false;" style="opacity:.6;cursor:not-allowed">${p}</a>`).join("");
+  }
+  return Object.entries(items).map(([label,url])=>{
+    const safeUrl = String(url||"#");
+    return `<a href="${safeUrl}" target="_blank" rel="noopener" role="menuitem">${label}</a>`;
+  }).join("");
+}
+
+function openMenu(anchor){
+  const customer = anchor.textContent.trim();
+  menu.innerHTML = buildMenuHtml(customer);
+  menu.classList.add('show'); overlay.classList.add('show');
+  const r = anchor.getBoundingClientRect(); const gap=6, pad=8;
+  // Ensure menu has dimensions before positioning
+  menu.style.left = '-9999px'; menu.style.top='-9999px';
+  // Use requestAnimationFrame to ensure layout is updated
+  requestAnimationFrame(()=>{
+    const mw = menu.offsetWidth, mh = menu.offsetHeight;
+    let left = r.right + gap; if(left + mw + pad > innerWidth){ left = Math.max(pad, r.left - mw - gap); }
+    let top = r.top; if(top + mh + pad > innerHeight){ top = innerHeight - mh - pad; } if(top < pad) top = pad;
+    menu.style.left = left + 'px'; menu.style.top = top + 'px';
+  });
+}
+function closeMenu(){ menu.classList.remove('show'); overlay.classList.remove('show'); }
+
+document.querySelectorAll('.customer-text,.caret').forEach(el=>{
+  el.addEventListener('click', (e)=>{ e.stopPropagation(); openMenu(el.closest('td').querySelector('.customer-text')); });
+});
+
+overlay.addEventListener('click', closeMenu);
+document.addEventListener('scroll', closeMenu, true);
+window.addEventListener('resize', closeMenu);
+
+</script>
+</body>
+</html>
